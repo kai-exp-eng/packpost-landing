@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PackPost — Ship Your Souvenirs Home</title>
+    <meta name="description" content="Let tourists ship purchases home from your gift shop. Easy setup, no tech required.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fff;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #1a1a1a;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #1a1a1a;
+        }
+        
+        .hero h1 span {
+            color: #2563eb;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+        
+        .btn-secondary:hover {
+            background: #eff6ff;
+        }
+        
+        /* Problem/Solution */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-alt {
+            background: #f8fafc;
+        }
+        
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .section .lead {
+            font-size: 1.1rem;
+            color: #666;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+        
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        
+        .feature {
+            padding: 32px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        
+        .feature h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .feature p {
+            color: #666;
+        }
+        
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 24px;
+        }
+        
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 auto 16px;
+        }
+        
+        .step h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .step p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Pricing */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            padding: 32px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            text-align: center;
+        }
+        
+        .pricing-card.featured {
+            border-color: #2563eb;
+            position: relative;
+        }
+        
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2563eb;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+        
+        .pricing-card ul {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+        }
+        
+        .pricing-card li {
+            padding: 8px 0;
+            color: #666;
+        }
+        
+        .pricing-card li::before {
+            content: '✓';
+            color: #22c55e;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        
+        /* Target Markets */
+        .markets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+        
+        .market-tag {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 80px 24px;
+        }
+        
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        
+        .cta-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+        
+        .cta-section .btn-primary {
+            background: white;
+            color: #2563eb;
+        }
+        
+        .cta-section .btn-primary:hover {
+            background: #f0f0f0;
+        }
+        
+        /* Form */
+        .signup-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .form-group input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-group {
+                flex-direction: column;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="/" class="logo">Pack<span>Post</span></a>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Let tourists <span>ship purchases home</span> from your gift shop</h1>
+            <p class="subtitle">
+                Add a "Ship to Home" option at checkout. Tourists buy more, carry less. You earn more per transaction.
+            </p>
+            <div class="cta-group">
+                <a href="#signup" class="btn btn-primary">Get Early Access</a>
+                <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-alt">
+        <div class="container">
+            <h2>The Problem We Solve</h2>
+            <p class="lead">
+                Tourists want to buy more, but they're limited by what fits in their luggage. 
+                They leave purchases behind — or worse, don't buy at all.
+            </p>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🧳</div>
+                    <h3>Luggage Limits Sales</h3>
+                    <p>60% of tourists say they'd buy more souvenirs if they didn't have to carry them. That's revenue walking out your door.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📦</div>
+                    <h3>Shipping is Confusing</h3>
+                    <p>Finding a UPS store, figuring out customs, packing fragile items — tourists don't want the hassle. So they don't buy.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💳</div>
+                    <h3>You Lose the Upsell</h3>
+                    <p>Without a ship-to-home option, you can't offer that beautiful (but heavy) piece. PackPost changes that.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p class="lead">
+                Simple for your staff. Seamless for tourists. Profitable for you.
+            </p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Customer Buys</h3>
+                    <p>At checkout, offer "Ship to Home" option. Customer enters their address on the tablet.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>You Pack & Label</h3>
+                    <p>Print the shipping label. Pack the item with our provided materials. Set aside for pickup.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Carrier Picks Up</h3>
+                    <p>FedEx/UPS picks up daily. Customer gets tracking. Item arrives at their door.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>You Get Paid</h3>
+                    <p>Shipping cost + your markup collected at checkout. Settlement weekly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-alt">
+        <div class="container">
+            <h2>Perfect For</h2>
+            <p class="lead">
+                High-traffic gift shops where tourists want to buy more than they can carry.
+            </p>
+            <div class="markets">
+                <span class="market-tag">🎢 Theme Parks</span>
+                <span class="market-tag">🦁 Zoos & Aquariums</span>
+                <span class="market-tag">🏛️ Museums</span>
+                <span class="market-tag">🚢 Cruise Terminals</span>
+                <span class="market-tag">🏔️ National Parks</span>
+                <span class="market-tag">✈️ Airports</span>
+                <span class="market-tag">🏨 Resort Hotels</span>
+                <span class="market-tag">🎰 Tourist Districts</span>
+            </div>
+        </div>
+    </section>
+    
+    <section id="pricing" class="section">
+        <div class="container">
+            <h2>Simple Pricing</h2>
+            <p class="lead">
+                No upfront cost. You only pay when you ship.
+            </p>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$0<span>/mo</span></div>
+                    <ul>
+                        <li>iPad checkout app</li>
+                        <li>Basic branding</li>
+                        <li>FedEx & UPS rates</li>
+                        <li>Email support</li>
+                        <li>12% shipping markup</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-secondary">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Pro</h3>
+                    <div class="price">$99<span>/mo</span></div>
+                    <ul>
+                        <li>Everything in Starter</li>
+                        <li>Custom branding</li>
+                        <li>POS integration</li>
+                        <li>Priority support</li>
+                        <li>8% shipping markup</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <ul>
+                        <li>Everything in Pro</li>
+                        <li>API access</li>
+                        <li>Multi-location</li>
+                        <li>Dedicated support</li>
+                        <li>Volume discounts</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="signup" class="cta-section">
+        <div class="container">
+            <h2>Ready to Increase Your Sales?</h2>
+            <p>Join our early access list. We're launching with select partners in Q2 2026.</p>
+            <form class="signup-form" action="https://formspree.io/f/PLACEHOLDER" method="POST">
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Enter your work email" required>
+                    <button type="submit" class="btn btn-primary">Get Early Access</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 PackPost. Making tourist retail easier.</p>
+        </div>
+    </footer>
+</body>
+</html>
